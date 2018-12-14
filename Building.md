@@ -77,6 +77,7 @@ Since Microsoft Visual Studio does not come with a Unix shell or equivalent you'
 git clone https://github.com/libyal/libfsapfs.git
 cd libfsapfs\
 .\synclibs.ps1
+.\synczlib.ps1
 .\autogen.ps1
 ```
 
@@ -86,6 +87,15 @@ Before you build the libfsapfs source code using the GNU Compiler Collection (GC
 
 * On a Linux system make sure you have build-essential (Debian-based) or the Development Tools (RedHat-based) packages installed.
 * On a macOS system make sure you have XCode (with command line tools) or MacPorts (or equivalent) installed.
+
+Also make sure to have the following dependencies including source headers installed:
+* zlib (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
+* libcrypto (part of OpenSSL) (optional but recommended, can be disabled by --with-openssl=no)
+
+If you want to be able to use fsapfsmount, make sure that:
+
+* on a Linux system you have libfuse-dev (Debian-based) or fuse-devel (RedHat-based) installed.
+* on a macOS system, you have OSXFuse (http://osxfuse.github.com/) installed.
 
 To build the libfsapfs source code change into the source directory and run the following commands:
 ```
@@ -128,7 +138,9 @@ To make a static library add --enable-shared=no to configure, .e.g:
 Some distributions provide separate packages for static versions of libraries. Make sure you have a static versions of:
 
 * glibc
-
+* zlib (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
+* libcrypto (part of OpenSSL) (optional but recommended, can be disabled by --with-openssl=no)
+* fuse (optional, can be disabled by --with-libfuse=no)
 
 To make static executables add --enable-static-executables=yes to configure, .e.g:
 ```
@@ -160,6 +172,8 @@ If you want to use Cygwin to build libfsapfs make sure to have the following pac
 * libtool
 * make
 * pkg-config
+* zlib-devel (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
+* openssl-devel (optional but recommended, can be disabled by --with-openssl=no)
 
 After following the GNU Compiler Collection (GCC) build instructions you should end up with the following DLL:
 ```
@@ -168,6 +182,7 @@ libfsapfs/.libs/cygfsapfs-0.dll
 And the following executables:
 ```
 fsapfstools/.libs/fsapfsinfo.exe
+fsapfstools/.libs/fsapfsmount.exe
 ```
 
 
@@ -240,7 +255,8 @@ To build libfsapfs on Sun Solaris make sure that /usr/ccs/bin and /usr/sfw/bin a
 # Using Minimalist GNU for Windows (MinGW)
 To compile libfsapfs using MinGW you'll need:
 * MinGW
-
+* MinGW build of zlib library and source headers (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
+* Windows Crypto API (libadvapi32) (optional but recommended)
 
 To build use:
 ```
@@ -292,6 +308,7 @@ libfsapfs/.libs/libfsapfs-1.dll
 And the following executables:
 ```
 fsapfstools/.libs/fsapfsinfo.exe
+fsapfstools/.libs/fsapfsmount.exe
 ```
 
 
@@ -373,6 +390,14 @@ Also see the section: Microsoft Visual Studio 2010 express and 64-bit compilatio
 Note that if you want to build libfsapfs from source checked out of git with Visual Studio make sure the autotools are able to make a distribution package of libfsapfs before trying to build it.
 You can create distribution package by running: "make dist".
 
+To compile libfsapfs using Microsoft Visual Studio you'll need:
+
+* zlib (for DEFLATE compression support)
+* Windows Crypto API (libadvapi32)
+
+If you want to be able to use fsapfsmount you'll need Dokan library see the corresponding section below.
+Otherwise ignore or remove the dokan_dll and fsapfsmount Visual Studio project files.
+
 
 ## Verbose and debug output
 To troubleshoot issues or for low-level format analysis libfsapfs supports verbose and debug output.
@@ -387,6 +412,25 @@ Add the following definitions:
 #define HAVE_VERBOSE_OUTPUT     1
 #define HAVE_DEBUG_OUTPUT       1
 ```
+
+## zlib
+Download the latest zlib source distribution package including from the zlib project site: https://zlib.net/.
+Extract the contents of the zlib source distribution package to the directory containing the libfsapfs-```<version>``` directory.
+Normally the extracted zlib source directory will have a version number e.g. zlib-1.2.8, to remain version independent rename the directory to zlib.
+
+## Dokan library
+Note that currently libfsapfs only supports Dokan 0.6.0. There is work in progress to support later versions of Dokan.
+
+Get the Dokan installation from: https://github.com/dokan-dev/dokany/releases/tag/0.6.0 and install the driver.
+
+Get the source including patches.
+```
+git clone https://github.com/joachimmetz/dokan
+```
+
+The Visual Studio project files expect the source directory to be named dokan and located in the directory containing the libfsapfs-```<version>``` directory.
+
+The Dokan library is now ready to be build from the libfsapfs Visual Studio solution file and will be named dokan.dll.
 
 ## Python-bindings
 To compile the pyfsapfs Python-bindings you'll need the Python development files which are part of the Python.org windows installer package.
@@ -440,6 +484,10 @@ Make sure you use define LIBFSAPFS_DLL_IMPORT before including <libfsapfs.h>.
 
 To be able to use the DLL on other systems than the build system you'll also need to provide:
 * the Microsoft Visual C++ Run-Time DLL (part of the Visual C++ Redistributable package)
+libfsapfs.dll is dependent on:
+* zlib.dll
+
+These DLLs can be found in the same directory as libfsapfs.dll.
 
 ## 64-bit with Microsoft Visual Studio express
 To build a 64-bit version of libfsapfs with Microsoft Visual Studio
@@ -491,7 +539,7 @@ This will create a subdirectory named vs2010 which contains the Visual Studio
 
 To build libfsapfs using the Debian package tools make sure you have the following packages installed:
 ```
-sudo apt-get install build-essential debhelper fakeroot autotools-dev python-all-dev python3-all-dev
+sudo apt-get install build-essential debhelper fakeroot autotools-dev zlib1g-dev libssl-dev libfuse-dev python-all-dev python3-all-dev
 ```
 
 If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
@@ -519,7 +567,7 @@ sudo dpkg -i libfsapfs_<version>-1_<arch>.deb
 # Using RedHat package tools (RPM)
 To build libfsapfs using the RedHat package tools make sure you have the following packages installed:
 ```
-yum install rpm-build python-devel python3-devel
+yum install rpm-build zlib-devel openssl-devel fuse-devel python-devel python3-devel
 ```
 
 To build:
