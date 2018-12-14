@@ -1,23 +1,22 @@
 # Introduction
-To mount a storage media image containing an APFS container you can use fsapfsmount.
+To mount a storage media image containing an APFS container and volume(s) you can use fsapfsmount.
 
 There is support for the following back-ends:
 
-* Dokan library
 * fuse
 * OSXFuse
 
 To build fsapfsmount see [Building](https://github.com/libyal/libfsapfs/wiki/Building).
 
 # Mounting
-To mount an APFS container:
+To mount the first volume of an APFS container:
 ```
-fsapfsmount image.dmg /mnt/fuse
+fsapfsmount -f 1 image.dmg /mnt/fuse
 ```
 
-This will expose file entries contained in the APFS container.
+This will expose file entries contained in the APFS volume.
 ```
-/mnt/fuse/fsapfs1
+/mnt/fuse/.fseventsd
 ```
 
 If you get the error:
@@ -48,17 +47,7 @@ fsapfsmount -X allow_root image.dmg /mnt/fuse
 ```
 
 ## Windows
-To mount an APFS container on Windows:
-```
-fsapfsmount image.dmg x:
-```
-
-At the moment the fsapfsmount keeps a hold on the console.
-
-This will expose file entries contained in the APFS container.
-```
-X:\FSAPFS1
-```
+**Windows is currently not supported.**
 
 # Unmounting
 You can unmount /mnt/fuse using umount:
@@ -70,9 +59,6 @@ Or fusermount:
 ```
 fusermount -u /mnt/fuse
 ```
-
-## Windows
-At the moment terminate the process running in the console.
 
 # Troubleshooting
 First of all make sure to check the output of configure.
