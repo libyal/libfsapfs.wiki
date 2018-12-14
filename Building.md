@@ -395,10 +395,6 @@ To compile libfsapfs using Microsoft Visual Studio you'll need:
 * zlib (for DEFLATE compression support)
 * Windows Crypto API (libadvapi32)
 
-If you want to be able to use fsapfsmount you'll need Dokan library see the corresponding section below.
-Otherwise ignore or remove the dokan_dll and fsapfsmount Visual Studio project files.
-
-
 ## Verbose and debug output
 To troubleshoot issues or for low-level format analysis libfsapfs supports verbose and debug output.
 
@@ -417,20 +413,6 @@ Add the following definitions:
 Download the latest zlib source distribution package including from the zlib project site: https://zlib.net/.
 Extract the contents of the zlib source distribution package to the directory containing the libfsapfs-```<version>``` directory.
 Normally the extracted zlib source directory will have a version number e.g. zlib-1.2.8, to remain version independent rename the directory to zlib.
-
-## Dokan library
-Note that currently libfsapfs only supports Dokan 0.6.0. There is work in progress to support later versions of Dokan.
-
-Get the Dokan installation from: https://github.com/dokan-dev/dokany/releases/tag/0.6.0 and install the driver.
-
-Get the source including patches.
-```
-git clone https://github.com/joachimmetz/dokan
-```
-
-The Visual Studio project files expect the source directory to be named dokan and located in the directory containing the libfsapfs-```<version>``` directory.
-
-The Dokan library is now ready to be build from the libfsapfs Visual Studio solution file and will be named dokan.dll.
 
 ## Python-bindings
 To compile the pyfsapfs Python-bindings you'll need the Python development files which are part of the Python.org windows installer package.
