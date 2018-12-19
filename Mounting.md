@@ -14,6 +14,16 @@ To mount the first volume of an APFS container:
 fsapfsmount -f 1 image.dmg /mnt/fuse
 ```
 
+To mount the first volume of an APFS container at a certain offset:
+```
+fsapfsmount -f 1 -o 20480 image.dmg /mnt/fuse
+```
+
+To mount the first volume of an encrypted APFS container:
+```
+fsapfsmount -f 1 -p PASSWORD image.dmg /mnt/fuse
+```
+
 This will expose file entries contained in the first APFS volume.
 ```
 /mnt/fuse/.fseventsd
