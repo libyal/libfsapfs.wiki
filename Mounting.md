@@ -14,7 +14,7 @@ To mount the first volume of an APFS container:
 fsapfsmount -f 1 image.dmg /mnt/fuse
 ```
 
-This will expose file entries contained in the APFS volume.
+This will expose file entries contained in the first APFS volume.
 ```
 /mnt/fuse/.fseventsd
 ```
