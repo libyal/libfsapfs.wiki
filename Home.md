@@ -22,9 +22,11 @@ Unsupported APFS format features:
 
 
 * APFS version 1
+* Fusion drive (NX_INCOMPAT_FUSION)
+* snapshots
 * LZFSE compression, compression methods 11 and 12
 * "uncompressed", compression methods 1, 9 and 10
-* snapshots
+* T2 encryption
 
 For more information see:
 

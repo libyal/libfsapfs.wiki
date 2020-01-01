@@ -194,39 +194,6 @@ To be able to use the DLL on other systems than the build system you'll also nee
 * cygwin1.dll
 
 ## macOS
-### Universal binary
-With XCode you can build a macOS universal binary to run on multiple architectures. The supported architectures and exact command differs per version of macOS.
-
-#### Mac OS X 10.4
-E.g. on Mac OS X 10.4 to build an PPC and Intel 32-bit multi binary, run the following commands:
-```
-CFLAGS="-isysroot /Developer/SDKs/MacOSX10.4u.sdk -arch ppc -arch i386" \
-LDFLAGS="-Wl,-syslibroot,/Developer/SDKs/MacOSX10.4u.sdk -arch ppc -arch i386" \
-./configure --disable-dependency-tracking
-make
-make install
-```
-
-#### Mac OS X 10.6
-E.g. on Mac OS X 10.6 to build an Intel 32-bit and 64-bit multi binary, run the following commands:
-```
-CFLAGS="-isysroot /Developer/SDKs/MacOSX10.6.sdk -arch x86_64 -arch i386" \
-LDFLAGS="-Wl,-syslibroot,/Developer/SDKs/MacOSX10.6.sdk -arch x86_64 -arch i386" \
-./configure --disable-dependency-tracking
-make
-make install
-```
-
-#### Mac OS X 10.7
-E.g. on Mac OS X 10.7 to build an Intel 32-bit and 64-bit multi binary, run the following commands:
-```
-CFLAGS="-isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.7.sdk -arch x86_64 -arch i386" \
-LDFLAGS="-Wl,-syslibroot,/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.7.sdk -arch x86_64 -arch i386" \
-./configure --disable-dependency-tracking
-make
-make install
-```
-
 ### libtoolize
 If you find that libtoolize is missing use glibtoolize instead.
 
@@ -256,7 +223,6 @@ To build libfsapfs on Sun Solaris make sure that /usr/ccs/bin and /usr/sfw/bin a
 To compile libfsapfs using MinGW you'll need:
 * MinGW
 * MinGW build of zlib library and source headers (for DEFLATE compression support) (optional but recommended, can be disabled by --with-zlib=no)
-* Windows Crypto API (libadvapi32) (optional but recommended)
 
 To build use:
 ```
@@ -393,7 +359,10 @@ You can create distribution package by running: "make dist".
 To compile libfsapfs using Microsoft Visual Studio you'll need:
 
 * zlib (for DEFLATE compression support)
-* Windows Crypto API (libadvapi32)
+
+If you want to be able to use fsapfsmount you'll need Dokan library see the corresponding section below.
+Otherwise ignore or remove the dokan_dll and fsapfsmount Visual Studio project files.
+
 
 ## Verbose and debug output
 To troubleshoot issues or for low-level format analysis libfsapfs supports verbose and debug output.
@@ -413,6 +382,10 @@ Add the following definitions:
 Download the latest zlib source distribution package including from the zlib project site: https://zlib.net/.
 Extract the contents of the zlib source distribution package to the directory containing the libfsapfs-```<version>``` directory.
 Normally the extracted zlib source directory will have a version number e.g. zlib-1.2.8, to remain version independent rename the directory to zlib.
+
+## Dokan library
+Get the Dokan from: http://dokan-dev.github.io and install the library and
+driver.
 
 ## Python-bindings
 To compile the pyfsapfs Python-bindings you'll need the Python development files which are part of the Python.org windows installer package.
@@ -521,7 +494,7 @@ This will create a subdirectory named vs2010 which contains the Visual Studio
 
 To build libfsapfs using the Debian package tools make sure you have the following packages installed:
 ```
-sudo apt-get install build-essential debhelper fakeroot autotools-dev zlib1g-dev libssl-dev libfuse-dev python-all-dev python3-all-dev
+sudo apt install build-essential debhelper fakeroot autotools-dev zlib1g-dev libssl-dev libfuse-dev python-all-dev python3-all-dev
 ```
 
 If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
@@ -549,7 +522,7 @@ sudo dpkg -i libfsapfs_<version>-1_<arch>.deb
 # Using RedHat package tools (RPM)
 To build libfsapfs using the RedHat package tools make sure you have the following packages installed:
 ```
-yum install rpm-build zlib-devel openssl-devel fuse-devel python-devel python3-devel
+dnf install rpm-build zlib-devel openssl-devel fuse-devel python-devel python3-devel
 ```
 
 To build:
@@ -610,7 +583,7 @@ $PWD/tmp/
 If you are planning to distribute libfsapfs.pkg make sure it contains a copy of LGPL license:
 ```
 mkdir -p $PWD/tmp/usr/share/doc/libfsapfs
-cp AUTHORS COPYING NEWS README $PWD/tmp/usr/share/doc/libfsapfs
+cp AUTHORS COPYING COPYING.LESSER NEWS README $PWD/tmp/usr/share/doc/libfsapfs
 ```
 
 To create the package (directory):

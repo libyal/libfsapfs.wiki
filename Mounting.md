@@ -1,8 +1,9 @@
 # Introduction
-To mount a storage media image containing an APFS container and volume(s) you can use fsapfsmount.
+To mount an Apple File System (APFS) container you can use fsapfsmount.
 
 There is support for the following back-ends:
 
+* Dokan library
 * fuse
 * OSXFuse
 
@@ -56,9 +57,6 @@ Pass "allow_root" to the fuse sub system using the fsapfsmount -X option:
 fsapfsmount -X allow_root image.dmg /mnt/fuse
 ```
 
-## Windows
-**Windows is currently not supported.**
-
 # Unmounting
 You can unmount /mnt/fuse using umount:
 ```
@@ -69,6 +67,9 @@ Or fusermount:
 ```
 fusermount -u /mnt/fuse
 ```
+
+## Windows
+At the moment terminate the process running in the console.
 
 # Troubleshooting
 First of all make sure to check the output of configure.
