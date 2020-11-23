@@ -2,24 +2,20 @@ libfsapfs is a library to access the Apple File System (APFS).
 
 Project information:
 
-
 * Status: experimental
 * Licence: LGPLv3+
 
 Read-only supported APFS formats:
 
-
 * version 2
 
 Supported APFS format features:
-
 
 * ZLIB (DEFLATE) compression
 * LZVN compression
 * encryption
 
 Unsupported APFS format features:
-
 
 * APFS version 1
 * Fusion drive (NX_INCOMPAT_FUSION)
