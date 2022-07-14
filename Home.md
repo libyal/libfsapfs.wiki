@@ -14,6 +14,7 @@ Supported APFS format features:
 * ZLIB (DEFLATE) compression
 * LZVN compression
 * encryption
+* extended attributes
 
 Unsupported APFS format features:
 
@@ -28,5 +29,5 @@ For more information see:
 
 * [How to build from source](https://github.com/libyal/libfsapfs/wiki/Building)
 * [Downloads](https://github.com/libyal/libfsapfs/releases)
-* [Documentation](https://github.com/libyal/libfsapfs/tree/master/documentation)
+* [Documentation](https://github.com/libyal/libfsapfs/tree/main/documentation)
 
