@@ -26,6 +26,7 @@ There are also multiple test profiles:
 * libfsapfs
 * pyfsapfs
 * fsapfsinfo
+* fsapfsinfo_bodyfile_fs
 * fsapfsinfo_fs
 
 
